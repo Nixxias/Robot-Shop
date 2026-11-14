@@ -25,6 +25,7 @@ namespace Warsztat.Player
         GrabbableItem _held;
         float _holdDistance = 0.7f;
         HoverHighlight _hover;
+        GrabbableItem _aimedItem;
         MachineDial _aimedDial;
 
         void Start()
@@ -39,7 +40,11 @@ namespace Warsztat.Player
         {
             var kb = Keyboard.current;
             var mouse = Mouse.current;
-            if (kb == null || mouse == null) return;
+            if (kb == null || mouse == null)
+            {
+                ClearAim();
+                return;
+            }
 
             if (kb.escapeKey.wasPressedThisFrame)
             {
@@ -49,6 +54,7 @@ namespace Warsztat.Player
 
             if (Cursor.lockState != CursorLockMode.Locked)
             {
+                ClearAim();
                 if (mouse.leftButton.wasPressedThisFrame)
                 {
                     Cursor.lockState = CursorLockMode.Locked;
@@ -110,12 +116,28 @@ namespace Warsztat.Player
         void UpdateAim()
         {
             HoverHighlight newHover = null;
+            _aimedItem = null;
             _aimedDial = null;
             if (_held == null && Aim(out var hit))
             {
                 newHover = hit.collider.GetComponentInParent<HoverHighlight>();
+                _aimedItem = hit.collider.GetComponentInParent<GrabbableItem>();
                 _aimedDial = hit.collider.GetComponentInParent<MachineDial>();
             }
+            SetHover(newHover);
+        }
+
+        void OnDisable() => ClearAim();
+
+        void ClearAim()
+        {
+            _aimedItem = null;
+            _aimedDial = null;
+            SetHover(null);
+        }
+
+        void SetHover(HoverHighlight newHover)
+        {
             if (newHover == _hover) return;
             if (_hover != null) _hover.SetDesktopHover(false);
             _hover = newHover;
@@ -136,7 +158,7 @@ namespace Warsztat.Player
                 _holdDistance = Mathf.Clamp(hit.distance, 0.5f, 1.2f);
                 item.Body.useGravity = false;
                 item.SetHeld(true);
-                if (_hover != null) { _hover.SetDesktopHover(false); _hover = null; }
+                ClearAim();
             }
         }
 
@@ -153,7 +175,17 @@ namespace Warsztat.Player
         {
             if (Cursor.lockState != CursorLockMode.Locked) return;
             var style = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
-            GUI.Label(new Rect(Screen.width / 2f - 20, Screen.height / 2f - 20, 40, 40), _hover != null ? "[+]" : "+", style);
+            float centerX = Screen.width / 2f;
+            float centerY = Screen.height / 2f;
+            GUI.Label(new Rect(centerX - 20, centerY - 20, 40, 40), _hover != null ? "[+]" : "+", style);
+            if (_aimedItem != null)
+            {
+                var name = new GUIContent(_aimedItem.displayName);
+                float width = style.CalcSize(name).x + 24f;
+                var rect = new Rect(centerX - width / 2f, centerY + 24f, width, 32f);
+                GUI.Box(rect, GUIContent.none);
+                GUI.Label(rect, name, style);
+            }
             GUI.Label(new Rect(12, Screen.height - 34, 1100, 30),
                 "WASD – ruch | LPM – chwyć / upuść / naciśnij / rozmawiaj | PPM – rzuć | kółko na pokrętle – moc | R – reset przedmiotów | Esc – kursor");
         }

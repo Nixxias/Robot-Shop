@@ -18,6 +18,10 @@ namespace Warsztat.Game
         public TMP_Text text;
         public float refreshInterval = 0.2f;
 
+        static readonly string Green = GameColor.Green.ToRichTextHex();
+        static readonly string Amber = GameColor.Amber.ToRichTextHex();
+        static readonly string Red = GameColor.Red.ToRichTextHex();
+
         readonly StringBuilder _sb = new StringBuilder();
         float _nextRefresh;
 
@@ -35,16 +39,16 @@ namespace Warsztat.Game
 
             if (game.Stage == GameStage.Finished)
             {
-                _sb.Append("<color=#7CFC7C><b>ZLECENIE WYKONANE!</b></color>\n");
+                _sb.Append("<color=").Append(Green).Append("><b>ZLECENIE WYKONANE!</b></color>\n");
                 _sb.Append("Czas: <b>").Append(GameManager.FormatTime(game.ElapsedTime)).Append("</b>");
-                if (game.NewRecord) _sb.Append("  <color=#FFD54A>NOWY REKORD!</color>");
+                if (game.NewRecord) _sb.Append("  <color=").Append(Amber).Append(">NOWY REKORD!</color>");
                 _sb.Append("\nOcena: <b>").Append(game.Stars).Append("/3</b>   Pomyłki: ").Append(game.Mistakes);
                 _sb.Append("\nRekord: ").Append(GameManager.FormatTime(game.BestTime));
-                _sb.Append("\n\n<color=#FFD54A>Naciśnij START na maszynie, aby zagrać ponownie.</color>");
+                _sb.Append("\n\n<color=").Append(Amber).Append(">Naciśnij START na maszynie, aby zagrać ponownie.</color>");
                 return _sb.ToString();
             }
 
-            string color = game.Stage == GameStage.Blackout ? "#FF6B5B" : "#FFD54A";
+            string color = game.Stage == GameStage.Blackout ? Red : Amber;
             _sb.Append("<color=").Append(color).Append("><b>CEL:</b> ").Append(game.Objective).Append("</color>\n\n");
 
             // pasek postępu
@@ -59,8 +63,9 @@ namespace Warsztat.Game
             if (machine != null)
             {
                 _sb.Append("Maszyna: ");
-                if (!machine.IsPowered) _sb.Append("<color=#FF6B5B>BRAK PRĄDU</color>");
-                else _sb.Append(machine.IsRunning ? "<color=#7CFC7C>włączona</color>" : "wyłączona");
+                if (!machine.IsPowered) _sb.Append("<color=").Append(Red).Append(">BRAK PRĄDU</color>");
+                else if (machine.IsRunning) _sb.Append("<color=").Append(Green).Append(">włączona</color>");
+                else _sb.Append("wyłączona");
                 _sb.Append("   moc ").Append(Mathf.RoundToInt(machine.Power * 100f)).Append("%");
                 _sb.Append(" (produkcja ").Append(machine.CurrentProduceTime.ToString("0.0")).Append(" s)\n");
             }

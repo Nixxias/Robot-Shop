@@ -1,0 +1,15 @@
+# Local Unity data
+/Library/
+/Temp/
+/Logs/
+/UserSettings/
+/Obj/
+
+# Unity-generated IDE files
+/*.csproj
+/*.slnx
+/*.sln
+/.vs/
+
+# Office temporary lock files
+~$*

@@ -1,4 +1,5 @@
 using UnityEngine;
+using Warsztat.Game;
 
 namespace Warsztat.Robot
 {
@@ -33,7 +34,7 @@ namespace Warsztat.Robot
         Quaternion _bodyRot, _laRot, _raRot, _llRot, _rlRot, _antRot;
         float _phase, _blink;
         MaterialPropertyBlock _mpb;
-        Color _eyeColor = new Color(0.2f, 0.9f, 1f);
+        Color _eyeColor = GameColor.RobotEyes.ToUnityColor();
 
         void Start()
         {
@@ -186,7 +187,7 @@ namespace Warsztat.Robot
             bool closed = _blink < 0f || s == RobotState.Hurt;
             if (_blink < -0.12f) _blink = Random.Range(2f, 5f);
 
-            Color c = s == RobotState.Hurt ? new Color(1f, 0.3f, 0.2f) : _eyeColor;
+            Color c = s == RobotState.Hurt ? GameColor.RobotHurt.ToUnityColor() : _eyeColor;
             foreach (var e in eyes)
             {
                 if (e == null) continue;

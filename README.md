@@ -15,7 +15,8 @@ Robot dostał zlecenie: **wyprodukować 5 mechanizmów** – jak najszybciej.
 5. **Wygrana**: tablica pokazuje czas, ocenę (3/3 < 4 min, 2/3 < 7 min), pomyłki i rekord (zapisywany).
    START na maszynie = nowa gra.
 
-Tablica zadań na ścianie zawsze pokazuje bieżący cel, a **żółty romb** unosi się nad tym, czym trzeba się zająć.
+Tablica zadań na ścianie pokazuje bieżący cel, a **zielona strzałka** porusza się w górę i w dół nad wskazanym obiektem.
+Gdy wskażesz przedmiot, jego nazwa pojawia się pod celownikiem na komputerze lub nad przedmiotem w VR.
 
 Dodatkowo: radio (robot tańczy w rytm), włącznik światła (robot włącza latarkę), wentylator,
 zegar z prawdziwą godziną, robot spaceruje i komentuje, reaguje na trafienie rzuconym przedmiotem, można go „zaczepić”.

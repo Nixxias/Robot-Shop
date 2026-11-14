@@ -1,4 +1,5 @@
 using UnityEngine;
+using Warsztat.Game;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using Warsztat.Audio;
@@ -77,11 +78,11 @@ namespace Warsztat.Interaction
         void ApplyIndicator()
         {
             if (indicator == null) return;
-            Color c = IsPlaying ? new Color(0.2f, 1f, 0.3f) : new Color(0.3f, 0.05f, 0.05f);
+            Color c = (IsPlaying ? GameColor.RadioPlaying : GameColor.RadioStopped).ToUnityColor();
             indicator.GetPropertyBlock(_mpb);
             _mpb.SetColor(ColorId, c);
             _mpb.SetColor(BaseColorId, c);
-            _mpb.SetColor(EmissionId, IsPlaying ? c * 2f : Color.black);
+            _mpb.SetColor(EmissionId, IsPlaying ? c * 2f : GameColor.Black.ToUnityColor());
             indicator.SetPropertyBlock(_mpb);
         }
     }

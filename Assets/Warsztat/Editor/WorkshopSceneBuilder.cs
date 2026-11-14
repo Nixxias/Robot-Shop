@@ -136,7 +136,7 @@ namespace Warsztat.EditorTools
             Mat("Stacja", new Color(0.10f, 0.80f, 1.00f), 0.5f, 0f, true);
             Mat("Lampka", new Color(0.85f, 0.10f, 0.10f), 0.8f, 0f, true);
             Mat("Zarowka", new Color(1.00f, 0.92f, 0.70f), 0.5f, 0f, true);
-            Mat("Znacznik", new Color(1.00f, 0.85f, 0.10f), 0.5f, 0f, true);
+            Mat("Znacznik", GameColor.GoalMarker.ToUnityColor(), 0.5f, 0f, true);
             Mat("Tablica", new Color(0.08f, 0.12f, 0.10f), 0.2f);
             Mat("Dymek", new Color(0.97f, 0.97f, 0.95f), 0.1f);
             AssetDatabase.SaveAssets();
@@ -225,6 +225,19 @@ namespace Warsztat.EditorTools
             go.GetComponent<Rigidbody>().mass = mass;
             go.AddComponent<HoverHighlight>();
             return item;
+        }
+
+        static void SetPropMesh(GameObject go, WorkshopPropMesh.Shape shape, string material)
+        {
+            go.AddComponent<WorkshopPropMesh>().SetShape(shape);
+            go.GetComponent<MeshRenderer>().sharedMaterial = M(material);
+        }
+
+        static void AddBox(GameObject go, Vector3 size, Vector3 center = default)
+        {
+            var collider = go.AddComponent<BoxCollider>();
+            collider.size = size;
+            collider.center = center;
         }
 
         static TextMeshPro Label(string text, Transform parent, Vector3 pos, float size, Color color,
@@ -403,8 +416,10 @@ namespace Warsztat.EditorTools
             var items = Empty("Narzędzia i części", world, Vector3.zero);
 
             var wrench = Empty("Klucz", items, new Vector3(-0.45f, 0.863f, 0.75f)).gameObject;
-            Prim(PrimitiveType.Cube, "Rączka", wrench.transform, Vector3.zero, new Vector3(0.22f, 0.02f, 0.035f), "Metal");
-            Prim(PrimitiveType.Cube, "Głowica", wrench.transform, new Vector3(0.12f, 0, 0), new Vector3(0.05f, 0.022f, 0.07f), "Metal");
+            SetPropMesh(wrench, WorkshopPropMesh.Shape.Wrench, "Metal");
+            AddBox(wrench, new Vector3(0.225f, 0.02f, 0.032f), new Vector3(-0.0075f, 0f, 0f));
+            AddBox(wrench, new Vector3(0.052f, 0.02f, 0.019f), new Vector3(0.119f, 0f, -0.025f));
+            AddBox(wrench, new Vector3(0.052f, 0.02f, 0.019f), new Vector3(0.119f, 0f, 0.025f));
             MakeGrabbable(wrench, "Klucz", 0.4f, true);
 
             var hammer = Empty("Młotek", items, new Vector3(-0.1f, 0.876f, 0.68f)).gameObject;
@@ -426,15 +441,26 @@ namespace Warsztat.EditorTools
             }
             for (int i = 0; i < 2; i++)
             {
-                var nut = Prim(PrimitiveType.Cylinder, "Nakrętka " + (i + 1), items,
-                    new Vector3(0.5f + 0.05f * i, 0.858f, 1.15f), new Vector3(0.025f, 0.006f, 0.025f), "MetalCiemny");
-                Boxify(nut);
+                var nut = Empty("Nakrętka " + (i + 1), items,
+                    new Vector3(0.5f + 0.05f * i, 0.858f, 1.15f)).gameObject;
+                SetPropMesh(nut, WorkshopPropMesh.Shape.Nut, "MetalCiemny");
+                AddBox(nut, new Vector3(0.03f, 0.012f, 0.026f));
                 MakeGrabbable(nut, "Nakrętka", 0.015f);
             }
 
-            var gear = Prim(PrimitiveType.Cylinder, "Zębatka", items, new Vector3(-0.25f, 0.862f, 1.1f), new Vector3(0.1f, 0.01f, 0.1f), "Zolty");
-            Boxify(gear);
-            MakeGrabbable(gear, "Zębatka", 0.3f, true);
+            var gear = Empty("Zębatka", items, new Vector3(-0.25f, 0.862f, 1.1f));
+            Deco(PrimitiveType.Cylinder, "Tarcza", gear, Vector3.zero, new Vector3(0.09f, 0.01f, 0.09f), "Zolty");
+            Deco(PrimitiveType.Cylinder, "Piasta", gear, Vector3.up * 0.009f, new Vector3(0.033f, 0.004f, 0.033f), "MetalCiemny");
+            const int toothCount = 10;
+            for (int i = 0; i < toothCount; i++)
+            {
+                float angle = i * 360f / toothCount;
+                Vector3 position = Quaternion.Euler(0f, angle, 0f) * Vector3.forward * 0.049f;
+                Deco(PrimitiveType.Cube, "Ząb", gear, position, new Vector3(0.017f, 0.018f, 0.024f),
+                    "Zolty", new Vector3(0f, angle, 0f));
+            }
+            gear.gameObject.AddComponent<BoxCollider>().size = new Vector3(0.12f, 0.02f, 0.12f);
+            MakeGrabbable(gear.gameObject, "Zębatka", 0.3f, true);
 
             var battery = Prim(PrimitiveType.Cube, "Bateria", items, new Vector3(0.05f, 0.896f, 1.12f), new Vector3(0.05f, 0.09f, 0.05f), "Niebieski");
             Deco(PrimitiveType.Cylinder, "Biegun", battery.transform, new Vector3(0, 0.55f, 0), new Vector3(0.3f, 0.06f, 0.3f), "Metal");
@@ -447,8 +473,11 @@ namespace Warsztat.EditorTools
             Boxify(fuse);
             MakeGrabbable(fuse, "Bezpiecznik", 0.05f);
 
-            var tape = Prim(PrimitiveType.Cylinder, "Taśma izolacyjna", items, new Vector3(0.2f, 0.608f, 0.72f), new Vector3(0.06f, 0.012f, 0.06f), "Czarny");
-            Boxify(tape);
+            var tape = Empty("Taśma izolacyjna", items, new Vector3(0.2f, 0.608f, 0.72f)).gameObject;
+            SetPropMesh(tape, WorkshopPropMesh.Shape.Tape, "Czarny");
+            var core = Empty("Kartonowa tuleja", tape.transform, Vector3.zero).gameObject;
+            SetPropMesh(core, WorkshopPropMesh.Shape.TapeCore, "Bialy");
+            AddBox(tape, new Vector3(0.068f, 0.025f, 0.068f));
             MakeGrabbable(tape, "Taśma izolacyjna", 0.05f, true);
         }
 
@@ -472,6 +501,22 @@ namespace Warsztat.EditorTools
             {
                 var can = Prim(PrimitiveType.Cylinder, "Puszka z olejem " + (i + 1), items,
                     new Vector3(-1.85f + 0.5f * i, 1.475f, 2.72f), new Vector3(0.08f, 0.06f, 0.08f), "Czerwony");
+                Boxify(can);
+                Deco(PrimitiveType.Cylinder, "Górny rant", can.transform, Vector3.up * 0.96f,
+                    new Vector3(1.04f, 0.04f, 1.04f), "Metal");
+                Deco(PrimitiveType.Cylinder, "Dolny rant", can.transform, Vector3.down * 0.96f,
+                    new Vector3(1.04f, 0.04f, 1.04f), "Metal");
+                Deco(PrimitiveType.Cylinder, "Korek", can.transform, new Vector3(0.16f, 1.08f, 0f),
+                    new Vector3(0.30f, 0.08f, 0.30f), "Czarny");
+                Deco(PrimitiveType.Cylinder, "Biała etykieta", can.transform, Vector3.zero,
+                    new Vector3(1.015f, 0.52f, 1.015f), "Bialy");
+                for (int side = 0; side < 2; side++)
+                {
+                    float angle = side * 180f;
+                    Vector3 position = Quaternion.Euler(0f, angle, 0f) * Vector3.back * 0.512f;
+                    Label("OLEJ", can.transform, position, 3.7f, Color.black,
+                        new Vector3(0f, angle, 0f), 1.1f);
+                }
                 MakeGrabbable(can, "Puszka z olejem", 0.35f, true);
             }
             var motor = Prim(PrimitiveType.Cube, "Silniczek", items, new Vector3(-1.0f, 0.465f, 2.72f), new Vector3(0.12f, 0.1f, 0.1f), "MetalCiemny");
@@ -569,7 +614,7 @@ namespace Warsztat.EditorTools
             var body = Prim(PrimitiveType.Cube, "Korpus", root, new Vector3(0, 0.55f, 0), new Vector3(0.9f, 1.1f, 0.6f), "Maszyna");
             Prim(PrimitiveType.Cube, "Podstawa", root, new Vector3(0, 0.04f, 0), new Vector3(1.0f, 0.08f, 0.7f), "MetalCiemny");
             Deco(PrimitiveType.Cylinder, "Komin", root, new Vector3(-0.25f, 1.25f, 0.1f), new Vector3(0.12f, 0.15f, 0.12f), "MetalCiemny");
-            Deco(PrimitiveType.Cube, "Panel", root, new Vector3(0.25f, 0.6f, -0.305f), new Vector3(0.3f, 0.5f, 0.01f), "MetalCiemny");
+            Deco(PrimitiveType.Cube, "Panel", root, new Vector3(0.12f, 0.44f, -0.305f), new Vector3(0.56f, 0.23f, 0.01f), "MetalCiemny");
             Deco(PrimitiveType.Cube, "Wylot", root, new Vector3(0.7f, 0.95f, -0.15f), new Vector3(0.45f, 0.12f, 0.2f), "Metal");
             Deco(PrimitiveType.Cube, "Tabliczka", root, new Vector3(-0.2f, 0.25f, -0.305f), new Vector3(0.4f, 0.12f, 0.01f), "Zolty");
             Label("MECHANIZMATOR 3000", root, new Vector3(-0.2f, 0.25f, -0.312f), 0.3f, Color.black, null, 0.4f);
@@ -606,14 +651,14 @@ namespace Warsztat.EditorTools
             cap.AddComponent<HoverHighlight>();
             Label("START / STOP", root, new Vector3(0.25f, 0.36f, -0.315f), 0.35f, Color.white);
 
-            var dialRoot = Empty("Pokrętło mocy", root, new Vector3(0.25f, 0.72f, -0.31f), new Vector3(-90, 0, 0));
+            var dialRoot = Empty("Pokrętło mocy", root, new Vector3(0f, 0.45f, -0.31f), new Vector3(-90, 0, 0));
             var knob = Prim(PrimitiveType.Cylinder, "Gałka", dialRoot, new Vector3(0, 0.03f, 0), new Vector3(0.1f, 0.03f, 0.1f), "MetalCiemny");
             Boxify(knob);
             Deco(PrimitiveType.Cube, "Wskaźnik", dialRoot, new Vector3(0, 0.062f, 0.025f), new Vector3(0.012f, 0.006f, 0.05f), "Bialy");
             var dial = dialRoot.gameObject.AddComponent<MachineDial>(); // dodaje XRSimpleInteractable
             dial.machine = machine;
             dialRoot.gameObject.AddComponent<HoverHighlight>();
-            Label("MOC (szybkość)", root, new Vector3(0.25f, 0.81f, -0.315f), 0.3f, Color.white);
+            Label("MOC (szybkość)", root, new Vector3(0f, 0.36f, -0.315f), 0.3f, Color.white);
 
             return machine;
         }
@@ -857,8 +902,9 @@ namespace Warsztat.EditorTools
 
             var markerRoot = new GameObject("Znacznik celu");
             markerRoot.transform.SetParent(world, false);
-            var visual = Empty("Romb", markerRoot.transform, Vector3.zero);
-            Deco(PrimitiveType.Cube, "Kryształ", visual, Vector3.zero, new Vector3(0.07f, 0.07f, 0.07f), "Znacznik", new Vector3(45, 0, 45));
+            var visual = Empty("Strzałka", markerRoot.transform, Vector3.zero);
+            SetPropMesh(visual.gameObject, WorkshopPropMesh.Shape.Arrow, "Znacznik");
+            visual.gameObject.SetActive(false);
             var marker = markerRoot.AddComponent<ObjectiveMarker>();
             marker.visual = visual;
 

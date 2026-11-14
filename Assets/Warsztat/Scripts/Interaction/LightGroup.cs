@@ -1,4 +1,5 @@
 using UnityEngine;
+using Warsztat.Game;
 
 namespace Warsztat.Interaction
 {
@@ -67,9 +68,10 @@ namespace Warsztat.Interaction
                     continue;
                 }
                 _mpb.Clear();
-                _mpb.SetColor(EmissionId, Color.black);
-                _mpb.SetColor(ColorId, new Color(0.25f, 0.25f, 0.25f));
-                _mpb.SetColor(BaseColorId, new Color(0.25f, 0.25f, 0.25f));
+                _mpb.SetColor(EmissionId, GameColor.Black.ToUnityColor());
+                Color dimmed = GameColor.LampUnpowered.ToUnityColor();
+                _mpb.SetColor(ColorId, dimmed);
+                _mpb.SetColor(BaseColorId, dimmed);
                 r.SetPropertyBlock(_mpb);
             }
 

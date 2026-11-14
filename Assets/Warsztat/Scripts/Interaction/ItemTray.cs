@@ -1,4 +1,5 @@
 using UnityEngine;
+using Warsztat.Game;
 
 namespace Warsztat.Interaction
 {
@@ -32,7 +33,7 @@ namespace Warsztat.Interaction
 
         void OnDrawGizmosSelected()
         {
-            Gizmos.color = new Color(0.2f, 0.6f, 1f, 0.5f);
+            Gizmos.color = GameColor.TrayGizmo.ToUnityColor();
             Gizmos.matrix = Matrix4x4.TRS(Center, transform.rotation, Vector3.one);
             Gizmos.DrawWireCube(Vector3.zero, areaSize);
         }

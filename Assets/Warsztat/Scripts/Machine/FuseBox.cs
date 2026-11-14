@@ -1,4 +1,5 @@
 using UnityEngine;
+using Warsztat.Game;
 using Warsztat.Audio;
 
 namespace Warsztat.Machine
@@ -33,7 +34,7 @@ namespace Warsztat.Machine
             _audio.playOnAwake = false;
             _audio.spatialBlend = 1f;
             if (door != null) _doorClosed = door.localRotation;
-            SetIndicator(new Color(0.1f, 0.9f, 0.2f));
+            SetIndicator(GameColor.FuseReady.ToUnityColor());
         }
 
         public void Break()
@@ -46,7 +47,7 @@ namespace Warsztat.Machine
         {
             IsBroken = false;
             _audio.PlayOneShot(SoundFactory.Ding, 0.8f);
-            SetIndicator(new Color(0.1f, 0.9f, 0.2f));
+            SetIndicator(GameColor.FuseReady.ToUnityColor());
         }
 
         void Update()
@@ -57,7 +58,7 @@ namespace Warsztat.Machine
                 door.localRotation = Quaternion.Slerp(door.localRotation, target, 1f - Mathf.Exp(-4f * Time.deltaTime));
             }
             if (IsBroken)
-                SetIndicator(Mathf.Repeat(Time.time, 0.8f) < 0.4f ? new Color(1f, 0.1f, 0.05f) : new Color(0.2f, 0f, 0f));
+                SetIndicator((Mathf.Repeat(Time.time, 0.8f) < 0.4f ? GameColor.FuseWarning : GameColor.FuseWarningDim).ToUnityColor());
         }
 
         void SetIndicator(Color c)

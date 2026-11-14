@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Warsztat/Scenes/Warsztat.unity
+    guid: f05be964e5cb6d647b356d00733c6204
+  m_configObjects:
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 06d8d286ab0239b4d954124604490eea, type: 2}
+  m_UseUCBPForAssetBundles: 0

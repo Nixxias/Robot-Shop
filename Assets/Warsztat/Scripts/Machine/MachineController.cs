@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Warsztat.Game;
 using Warsztat.Audio;
 using Warsztat.Interaction;
 
@@ -27,9 +28,9 @@ namespace Warsztat.Machine
         public float maxDegreesPerSecond = 540f;
         public float acceleration = 400f;
         [Range(0f, 1f)] public float power = 0.5f;
-        public Color offColor = new Color(0.85f, 0.1f, 0.1f);
-        public Color onColor = new Color(0.1f, 0.95f, 0.25f);
-        public Color noPowerColor = new Color(0.05f, 0.05f, 0.05f);
+        public Color offColor = GameColor.MachineStopped.ToUnityColor();
+        public Color onColor = GameColor.MachineRunning.ToUnityColor();
+        public Color noPowerColor = GameColor.MachineUnpowered.ToUnityColor();
 
         [Header("Produkcja")]
         public GameObject productPrefab;
