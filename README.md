@@ -29,7 +29,7 @@ zegar z prawdziwą godziną, robot spaceruje i komentuje, reaguje na trafienie r
 4. (dla gogli) **Window → Package Manager → XR Interaction Toolkit → Samples → Starter Assets → Import**,
    potem **Edit → Project Settings → XR Plug-in Management → OpenXR** + profil kontrolerów (np. Oculus Touch).
 5. **Warsztat → Zbuduj scenę warsztatu** (po każdej aktualizacji skryptów zbuduj scenę ponownie).
-6. **Play**.
+6. **Play** w edytorze, następnie **Play** w menu startowym gry. **Quit Game** zamyka grę (w edytorze kończy Play Mode).
 
 ## Sterowanie
 | Akcja | VR | Desktop |
@@ -41,6 +41,11 @@ zegar z prawdziwą godziną, robot spaceruje i komentuje, reaguje na trafienie r
 | Szuflada | chwyć uchwyt i pociągnij | LPM |
 | Pokrętło MOC | chwyć i obróć nadgarstek | kółko myszy (celując) |
 | Reset przedmiotów | – | R |
+| Menu pauzy / wznowienie | Menu lub B / Y | Esc (Resume / Quit Game) |
+| Wybór Play / Resume / Quit Game | wskaż promieniem kontrolera i naciśnij trigger | LPM |
+
+W symulatorze VR klawisz **G** również aktywuje wskazany promieniem przycisk menu (Play / Resume / Quit Game).
+Menu VR wypełnia cały widok i dopasowuje się do proporcji obrazu.
 
 ## Skrypty (`Assets/Warsztat/Scripts`)
 - `Game/GameManager.cs` – etapy gry, zadania, awaria, czas, rekord, wygrana

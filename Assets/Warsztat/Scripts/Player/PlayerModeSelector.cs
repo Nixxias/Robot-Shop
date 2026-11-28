@@ -25,6 +25,9 @@ namespace Warsztat.Player
             if (xrRig != null) xrRig.SetActive(vr);
             if (desktopRig != null) desktopRig.SetActive(!vr);
 
+            if (vr)
+                gameObject.AddComponent<GameMenu>().ConfigureVR(xrRig);
+
             Debug.Log($"[Warsztat] Tryb gracza: {(vr ? "VR" : "Desktop (WASD + mysz)")}");
         }
     }
