@@ -72,10 +72,10 @@ namespace Warsztat.Player
             panel.GetComponent<Image>().color = new Color(0.025f, 0.045f, 0.07f, 1f);
             _content = Rect(panel.transform, "Menu content", Vector2.zero, new Vector2(640, 480));
             _title = Label(_content, "ROBOT SHOP", new Vector2(0, 160), new Vector2(600, 70), 42);
-            var play = MenuButton(_content, "Play", 45, _menu.Resume);
+            var play = MenuButton(_content, "Graj", 45, _menu.Resume);
             _playLabel = play.GetComponentInChildren<Text>();
-            MenuButton(_content, "Quit Game", -55, _menu.QuitGame);
-            Label(_content, "Point and press Trigger (simulator: G).\nMenu or B / Y: pause / resume",
+            MenuButton(_content, "Wyjście", -55, _menu.QuitGame);
+            Label(_content, "Celuj i wciśnij Trigger (symulator: G).\nMenu lub B / Y: pauza / wznów",
                 new Vector2(0, -165), new Vector2(600, 85), 23);
             Show(menu.IsOpen, false);
         }
@@ -153,8 +153,8 @@ namespace Warsztat.Player
         {
             if (_canvas == null) return;
             _canvas.gameObject.SetActive(visible);
-            _title.text = hasStarted ? "Paused" : "ROBOT SHOP";
-            _playLabel.text = hasStarted ? "Resume" : "Play";
+            _title.text = hasStarted ? "Pauza" : "ROBOT SHOP";
+            _playLabel.text = hasStarted ? "Wznów" : "Graj";
             if (visible)
             {
                 HideWorkshop();

@@ -120,16 +120,16 @@ namespace Warsztat.Player
                 Quaternion.identity, Vector3.one * scale);
             GUILayout.BeginArea(new Rect(-220f, -170f, 440f, 340f), GUI.skin.box);
             GUILayout.Space(24f);
-            GUILayout.Label(_hasStarted ? "Paused" : "ROBOT SHOP", _titleStyle, GUILayout.Height(56f));
-            GUILayout.Label(_hasStarted ? "Take a break from the workshop." : "Workshop R-1", _subtitleStyle);
+            GUILayout.Label(_hasStarted ? "Pauza" : "ROBOT SHOP", _titleStyle, GUILayout.Height(56f));
+            GUILayout.Label(_hasStarted ? "Przerwa w pracy warsztatowej." : "Warsztat R-1", _subtitleStyle);
             GUILayout.Space(28f);
-            if (GUILayout.Button(_hasStarted ? "Resume" : "Play", _buttonStyle, GUILayout.Height(56f)))
+            if (GUILayout.Button(_hasStarted ? "Wznów" : "Graj", _buttonStyle, GUILayout.Height(56f)))
                 Resume();
             GUILayout.Space(12f);
-            if (GUILayout.Button("Quit Game", _buttonStyle, GUILayout.Height(56f)))
+            if (GUILayout.Button("Wyjście", _buttonStyle, GUILayout.Height(56f)))
                 QuitGame();
             GUILayout.Space(16f);
-            GUILayout.Label(_hasStarted ? "Press ESC to resume" : "Help R-1 complete the workshop order.", _subtitleStyle);
+            GUILayout.Label(_hasStarted ? "Naciśnij ESC aby wznowić" : "Pomóż R-1 zrealizować zlecenie warsztatowe.", _subtitleStyle);
             GUILayout.EndArea();
             GUI.matrix = previousMatrix;
             GUI.depth = previousDepth;
