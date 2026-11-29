@@ -10,7 +10,7 @@ namespace Warsztat.Player
     ///  WASD – chodzenie, mysz – rozglądanie,
     ///  LPM – podnieś / upuść przedmiot, naciśnij przycisk, włącznik, radio, szufladę, porozmawiaj z robotem,
     ///  PPM (trzymając przedmiot) – rzuć, kółko myszy na pokrętle – zmiana mocy,
-    ///  R – przywróć przedmioty na miejsca, Esc – odblokuj kursor.
+    ///  R – przywróć przedmioty na miejsca, Esc – menu pauzy.
     /// </summary>
     public class DesktopPlayerController : MonoBehaviour
     {
@@ -27,29 +27,36 @@ namespace Warsztat.Player
         HoverHighlight _hover;
         GrabbableItem _aimedItem;
         MachineDial _aimedDial;
+        GameMenu _menu;
+
+        void Awake()
+        {
+            _menu = GetComponent<GameMenu>();
+            if (_menu == null) _menu = gameObject.AddComponent<GameMenu>();
+        }
 
         void Start()
         {
             _cam = GetComponentInChildren<Camera>();
             _yaw = transform.eulerAngles.y;
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            Cursor.lockState = _menu.IsOpen ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible = _menu.IsOpen;
         }
 
         void Update()
         {
+            if (_menu.BlocksInput)
+            {
+                ClearAim();
+                return;
+            }
+
             var kb = Keyboard.current;
             var mouse = Mouse.current;
             if (kb == null || mouse == null)
             {
                 ClearAim();
                 return;
-            }
-
-            if (kb.escapeKey.wasPressedThisFrame)
-            {
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
             }
 
             if (Cursor.lockState != CursorLockMode.Locked)
@@ -102,7 +109,7 @@ namespace Warsztat.Player
 
         void FixedUpdate()
         {
-            if (_held == null) return;
+            if (_menu.BlocksInput || _held == null) return;
             Rigidbody rb = _held.Body;
             Vector3 target = _cam.transform.position + _cam.transform.forward * _holdDistance;
             Vector3 v = (target - rb.position) / Time.fixedDeltaTime;
@@ -173,7 +180,7 @@ namespace Warsztat.Player
 
         void OnGUI()
         {
-            if (Cursor.lockState != CursorLockMode.Locked) return;
+            if (_menu.BlocksInput || Cursor.lockState != CursorLockMode.Locked) return;
             var style = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
             float centerX = Screen.width / 2f;
             float centerY = Screen.height / 2f;
@@ -187,7 +194,7 @@ namespace Warsztat.Player
                 GUI.Label(rect, name, style);
             }
             GUI.Label(new Rect(12, Screen.height - 34, 1100, 30),
-                "WASD – ruch | LPM – chwyć / upuść / naciśnij / rozmawiaj | PPM – rzuć | kółko na pokrętle – moc | R – reset przedmiotów | Esc – kursor");
+                "WASD – ruch | LPM – chwyć / upuść / naciśnij / rozmawiaj | PPM – rzuć | kółko na pokrętle – moc | R – reset przedmiotów | Esc – menu pauzy");
         }
     }
 }

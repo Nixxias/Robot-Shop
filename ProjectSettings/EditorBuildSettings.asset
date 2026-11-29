@@ -9,6 +9,6 @@ EditorBuildSettings:
     path: Assets/Warsztat/Scenes/Warsztat.unity
     guid: f05be964e5cb6d647b356d00733c6204
   m_configObjects:
-    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: ddc4bd9ecdb2c51458c4fd3ffe70429f, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: d7079aa57a56ae249bd67e2dfbe0d09a, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 06d8d286ab0239b4d954124604490eea, type: 2}
   m_UseUCBPForAssetBundles: 0
