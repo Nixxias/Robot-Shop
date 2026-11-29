@@ -100,9 +100,11 @@ namespace Warsztat.Interaction
             _grab.enabled = false;
             foreach (var c in _colliders) c.enabled = false;
             Body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+            Body.interpolation = RigidbodyInterpolation.None;
             Body.isKinematic = true;
-            transform.SetParent(holder, true);
+            transform.SetParent(holder, false);
             transform.localPosition = Vector3.zero;
+            transform.localRotation = Quaternion.identity;
         }
 
         /// <summary>Robot oddaje przedmiot: przywraca fizykę i chwytanie.</summary>
@@ -112,6 +114,7 @@ namespace Warsztat.Interaction
             transform.SetParent(_originalParent, true);
             foreach (var c in _colliders) c.enabled = true;
             Body.isKinematic = false;
+            Body.interpolation = RigidbodyInterpolation.Interpolate;
             Body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
             _grab.enabled = true;
             IsTakenByRobot = false;
