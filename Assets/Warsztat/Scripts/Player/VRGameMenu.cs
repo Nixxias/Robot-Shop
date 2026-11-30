@@ -27,6 +27,7 @@ namespace Warsztat.Player
         GameObject _rig;
         Canvas _canvas;
         RectTransform _content;
+        Button _playButton;
         Text _title, _playLabel;
         InputAction _pause;
         readonly Vector3[] _frustumCorners = new Vector3[4];
@@ -73,6 +74,7 @@ namespace Warsztat.Player
             _content = Rect(panel.transform, "Menu content", Vector2.zero, new Vector2(640, 480));
             _title = Label(_content, "ROBOT SHOP", new Vector2(0, 160), new Vector2(600, 70), 42);
             var play = MenuButton(_content, "Graj", 45, _menu.Resume);
+            _playButton = play;
             _playLabel = play.GetComponentInChildren<Text>();
             MenuButton(_content, "Wyjście", -55, _menu.QuitGame);
             Label(_content, "Celuj i wciśnij Trigger (symulator: G).\nMenu lub B / Y: pauza / wznów",
@@ -128,7 +130,6 @@ namespace Warsztat.Player
         void ActivatePointedButton()
         {
             Button target = null;
-            float closest = float.PositiveInfinity;
             foreach (var interactor in _interactionLayers.Keys)
             {
                 if (interactor == null || !interactor.isActiveAndEnabled) continue;
@@ -139,11 +140,12 @@ namespace Warsztat.Player
                 else if (interactor is XRRayInteractor ray)
                     hasHit = ray.TryGetCurrentUIRaycastResult(out hit);
                 else continue;
-                if (!hasHit || hit.gameObject == null || hit.distance >= closest) continue;
+                if (!hasHit || hit.gameObject == null) continue;
                 var button = hit.gameObject.GetComponentInParent<Button>();
                 if (button == null || !button.transform.IsChildOf(_content) || !button.IsInteractable()) continue;
-                closest = hit.distance;
-                target = button;
+                // G is shared by both simulated hands. Prefer Play / Resume
+                // over Quit, regardless of controller order or hit distance.
+                if (target == null || button == _playButton) target = button;
             }
             // Invoke only one button, even when both simulated hands point at it.
             if (target != null) target.onClick.Invoke();

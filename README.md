@@ -26,10 +26,25 @@ zegar z prawdziwą godziną, robot spaceruje i komentuje, reaguje na trafienie r
    Wersja edytora: **6000.3.28f1 (6.3 LTS)**.
 2. Okno o Input System → **Yes / Enable Restart**.
 3. **Window → TextMeshPro → Import TMP Essential Resources**.
-4. (dla gogli) **Window → Package Manager → XR Interaction Toolkit → Samples → Starter Assets → Import**,
-   potem **Edit → Project Settings → XR Plug-in Management → OpenXR** + profil kontrolerów (np. Oculus Touch).
+4. (dla VR, również symulatora bez gogli) **Window → Package Manager → XR Interaction Toolkit → Samples → Starter Assets → Import**.
+   Dla gogli dodatkowo **Edit → Project Settings → XR Plug-in Management → OpenXR** + profil kontrolerów (np. Oculus Touch).
 5. **Warsztat → Zbuduj scenę warsztatu** (po każdej aktualizacji skryptów zbuduj scenę ponownie).
 6. **Play** w edytorze, następnie **Play** w menu startowym gry. **Quit Game** zamyka grę (w edytorze kończy Play Mode).
+
+### Testowanie VR bez gogli (klawiatura i mysz)
+
+Samo ustawienie **Tryb gracza → Mode → VR** włącza rig VR, ale nie uruchamia symulacji gogli i kontrolerów.
+Po zbudowaniu sceny w kroku 5, przed uruchomieniem Play Mode:
+
+1. **Window → Package Manager → XR Interaction Toolkit → Samples → XR Device Simulator → Import**.
+2. W oknie **Project** otwórz `Assets/Samples/XR Interaction Toolkit/3.7.0/XR Device Simulator`
+   i przeciągnij prefab **XR Device Simulator** do **Hierarchy**, obok obiektu `XR Origin (XR Rig)`.
+3. Zaznacz **Tryb gracza**, ustaw **Mode → VR** i sprawdź, czy pole **Xr Rig** wskazuje `XR Origin (XR Rig)`.
+4. Zapisz scenę, uruchom **Play** i kliknij okno **Game**, aby otrzymywało wejście z klawiatury i myszy.
+   Panel symulatora pokazuje sterowanie goglami i kontrolerami. Następnie wybierz **Play** w menu gry.
+
+**Po każdym ponownym użyciu „Warsztat → Zbuduj scenę warsztatu” dodaj prefab symulatora ponownie,
+ustaw Mode → VR i zapisz scenę** — generator sceny nie dodaje symulatora i przywraca tryb Auto.
 
 ## Sterowanie
 | Akcja | VR | Desktop |
@@ -45,6 +60,8 @@ zegar z prawdziwą godziną, robot spaceruje i komentuje, reaguje na trafienie r
 | Wybór Play / Resume / Quit Game | wskaż promieniem kontrolera i naciśnij trigger | LPM |
 
 W symulatorze VR klawisz **G** również aktywuje wskazany promieniem przycisk menu (Play / Resume / Quit Game).
+Jeśli jeden kontroler wskazuje **Play / Resume**, a drugi **Quit Game**, klawisz **G wybiera Play / Resume**.
+Quit Game zostanie wybrane klawiszem G tylko wtedy, gdy żaden kontroler nie wskazuje Play / Resume.
 Menu VR wypełnia cały widok i dopasowuje się do proporcji obrazu.
 
 ## Skrypty (`Assets/Warsztat/Scripts`)
