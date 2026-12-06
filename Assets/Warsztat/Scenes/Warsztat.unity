@@ -2495,7 +2495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85bf73ce0c4924c488eddc57de1c785f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Warsztat.Player.PlayerModeSelector
-  mode: 2
+  mode: 0
   xrRig: {fileID: 882877919}
   desktopRig: {fileID: 1873074813}
 --- !u!4 &87439689
